@@ -108,16 +108,15 @@ the subnet with a validator permit.
  public_key: "<64 hex>", signature: "<base64>"}
 ```
 
-`round` is the round both competitions share (its length is a team setting). `weights` holds the team's weight per
-uid: the expert ranks' uids (ranks 1, 2 and 3 get 70 %, 20 % and 10 % of the expert part), the contributors' uids and
-the burn uid for what nobody claims (see [Rewards](https://vector.robotensor.ai/docs/miners#rewards)). `king_uid` is rank 1's
-uid (else the burn uid), kept for older validators; `basis.expert = {round, ranks: [{rank, share, hotkey, uid,
-registered}], burned}` lists the ranks (it replaced `basis.king`); `basis.split = {ratio, expert, contributors}` is how Vector's
-share was split between the ranks and the contributors (1 : 2 by default; the team can change it). The validator sets the uids the document lists, as published. `basis` says how the team computed
-them; the validator does not recompute anything.
+`round` is the Expert competition's round (0 when there is none). `weights` holds the weight per uid: the uids each
+competition pays (see [Rewards](https://vector.robotensor.ai/docs/miners#rewards)) and the burn uid for what nobody
+claims. `king_uid` is Expert rank 1's uid (else the burn uid), kept for older validators. `basis` lists the
+competitions that take part with their portion of the document and their uids (`basis.leaves`), those that do not
+(`basis.left_out`) and the burn uid (`basis.burn_uid`, `basis.contributors.burn_uid`). The validator sets the uids the
+document lists, as published; it does not recompute anything.
 
-`emission_share` is the fraction of the subnet's emission these weights stand for (0.30 while both competitions take
-part, 0.10 with Expert only); `weights` always add up to 1 within it. The validator prints it and sets the weights as
+`emission_share` is the fraction of the subnet's emission these weights stand for (it shrinks when a competition
+takes no part); `weights` always add up to 1 within it. The validator prints it and sets the weights as
 listed. Older documents have no `emission_share`.
 
 ### How the weights are set
@@ -191,10 +190,10 @@ Two calls, in `vector_validator/chain.py`:
 
 The tests are offline: no network and no chain. The chain calls are tested against fakes of the bittensor 11
 interface (`read`, `execute`) and the bittensor 9 / 10 interface (`metagraph`, `set_weights`);
-`requirements.lock` installs bittensor 11.3.5. `tests/data/weights_v2.json` is an older document made by the team server
-(`vector-weights/2` with `basis.king`) and `tests/data/weights_v10.json` one in the current shape (`basis.expert` with two ranks, rank 3 empty and burned to
-uid 0, `king_uid` = rank 1's uid), each signed with a test key; the contract tests check both end to end, and that a
-rank uid that changed hands has its part burned.
+`requirements.lock` installs bittensor 11.3.5. `tests/data/weights_king.json` is an older document
+(`vector-weights/2` with `basis.king`) and `tests/data/weights_ranks.json` one with `basis.expert` (two ranks, rank 3
+empty and burned to uid 0, `king_uid` = rank 1's uid), each signed with a test key; the contract tests check both end
+to end, and that a rank uid that changed hands has its part burned.
 
 ## License
 
