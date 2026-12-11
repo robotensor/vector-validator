@@ -485,8 +485,8 @@ DATA = Path(__file__).parent / "data"
 
 
 def test_contract_with_a_document_from_the_server(monkeypatch, capsys):
-    raw = (DATA / "weights_v2.json").read_bytes()
-    meta = json.loads((DATA / "weights_v2.meta.json").read_text())
+    raw = (DATA / "weights_king.json").read_bytes()
+    meta = json.loads((DATA / "weights_king.meta.json").read_text())
     doc = json.loads(raw)
     assert set(doc) == {"format", "round", "weights", "hotkeys", "king_uid", "basis", "at", "netuid",
                         "public_key", "signature"}
@@ -518,8 +518,8 @@ def test_contract_with_a_document_from_the_server(monkeypatch, capsys):
 
 
 def test_contract_with_a_v10_document(monkeypatch, capsys):
-    raw = (DATA / "weights_v10.json").read_bytes()
-    meta = json.loads((DATA / "weights_v10.meta.json").read_text())
+    raw = (DATA / "weights_ranks.json").read_bytes()
+    meta = json.loads((DATA / "weights_ranks.meta.json").read_text())
     doc = json.loads(raw)
     assert set(doc) == {"format", "round", "weights", "hotkeys", "king_uid", "basis", "at", "netuid",
                         "public_key", "signature"}
